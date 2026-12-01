@@ -506,7 +506,7 @@ h1{text-align:center;font-size:28px;font-weight:700;margin:0 0 6px;color:#343a40
 <div class="cms" id="obCms">
   <aside class="cms-side">
     <div class="cms-logo">W<span>ilyer</span></div>
-    <a class="on">🏠 Dashboard</a><a>🖥️ Screens</a><a>🗂️ Groups</a><a>🖼️ Library</a><a>▶️ Playlists</a><a>👥 Team</a><a>📊 Reports</a><a>✨ What's New</a><a>💬 Feedback</a><a id="obAcctLink">⚙️ Account</a><a>↩ Logout</a>
+    <a class="on">🏠 Dashboard</a><a>🖥️ Screens</a><a>🗂️ Groups</a><a>🖼️ Library</a><a>▶️ Playlists</a><a>👥 Team</a><a>📊 Reports</a><a>✨ What's New</a><a>💬 Feedback</a><a id="obAcctLink">⚙️ Account</a><a id="obLogout">↩ Logout</a>
   </aside>
   <main class="cms-main">
     <div class="cms-top"><b id="obHello">Welcome</b><span class="cms-user" id="obUser"></span></div>
@@ -674,7 +674,7 @@ function paintProg(el, labels, cur, word, right){
   el.setAttribute('aria-valuemax', n); el.setAttribute('aria-valuenow', Math.min(cur, n));
   el.setAttribute('aria-valuetext', done ? 'All done' : `${word} ${cur} of ${n}: ${labels[cur - 1]}`);
   // 1 Dec: sign-up shows only "Step X of 4" and the bars (no step names, no time); "Your business" keeps both
-  const plain = labels === SIGNUP_STEPS;
+  const plain = true;
   el.innerHTML = `<div class="prog-top">${done ? '<b style="color:var(--green)">All done</b>' : `<b>${word} ${cur} of ${n}</b>`}${plain ? '' : `<span>${done ? `${n} of ${n} parts` : right}</span>`}</div>
     <div class="prog-bars">${labels.map((_, i) => `<span class="${i < cur ? 'on' : ''}"></span>`).join('')}</div>
     ${plain ? '' : `<div class="prog-labs">${labels.map((l, i) => `<span class="${i + 1 < cur ? 'done' : i + 1 === cur ? 'cur' : ''}">${i + 1 < cur ? '✓ ' : ''}${l}</span>`).join('')}</div>`}`;
@@ -1615,8 +1615,7 @@ function obStep(){
     }).join('')}</div>
     <div class="ob-other" style="display:${hasOther ? 'block' : 'none'}">
       <input class="input" id="obOtherTxt" maxlength="60" aria-label="Tell us in a few words" placeholder="Tell us in a few words" value="${(p.other[st.k] || '').replace(/"/g, '&quot;')}"></div>
-    <div class="ob-actions">${OB.step > 0 ? '<button type="button" class="ob-back2" id="obBack">‹ Back</button>' : ''}<button class="btn" id="obNext">${last ? 'Save and finish' : 'Continue'}</button>${last ? '<span class="hint" style="margin:0">Only account admins can edit these. Your team sees the same suggestions.</span>' : ''}</div>
-    <p class="hint" style="margin-top:16px;font-size:14px">You can change these any time in Account › Your business.</p>`,
+    <div class="ob-actions">${OB.step > 0 ? '<button type="button" class="ob-back2" id="obBack">‹ Back</button>' : ''}<button class="btn" id="obNext">${last ? 'Save and finish' : 'Continue'}</button></div>`,
     '<button type="button" class="ob-pill" id="obLater">Do this later</button>');
   paintProg(document.getElementById('obProg'), OB_PARTS[p.type], OB.step + 1, 'Part', 'Takes under a minute');
   root().querySelectorAll('.ob-chip').forEach(b => b.onclick = () => {
@@ -1845,6 +1844,7 @@ function obNextLogin(){
 }
 Object.assign(window, {obAs, obExisting, obReset, obNextLogin, ntShow, calOpen, mcOpen, ntLogin});
 document.getElementById('obAcctLink').onclick = () => { location.hash = 'business'; };
+document.getElementById('obLogout').onclick = () => { ['wilyerSignup','wilyerOtp','wilyerProfile','wilyerDemo'].forEach(k => store.del(k)); location.hash = ''; location.reload(); };
 
 /* ---------- start ---------- */
 document.querySelector('.page').classList.add('cms-on');
