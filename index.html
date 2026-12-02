@@ -1428,7 +1428,7 @@ function tick(){
     const expired = now() > c.expiresAt;
     exp.textContent = c.dead ? 'Code no longer works'
                     : expired ? 'Code expired'
-                    : `Code expires in ${fmt((c.expiresAt-now())/1000)}`;
+                    : '';
     exp.style.color = (c.dead || expired) ? 'var(--red)' : '';
 
     const sends = recentSends(c);
@@ -1465,7 +1465,7 @@ function render(){
     const w = $('otp-'+ch);
     w.classList.toggle('good', !!c.verified);
     [...w.children].forEach((b,k) => { b.disabled = !!c.verified || !!c.waiting; if (c.verified) b.value = c.code[k]; });
-    $('card-'+ch).style.opacity = c.waiting ? .55 : 1;
+    $('card-'+ch).style.opacity = 1;
     if (c.waiting) setMsg(ch, 'Verify your email first. Then we send a code on WhatsApp.', 'i');
     if (c.verified) setMsg(ch, `${CH[ch].label} verified.`, 's');
   });
